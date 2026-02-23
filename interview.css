@@ -1,0 +1,130 @@
+:root {
+    --bg-dark: #0b1120;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #22d3ee;
+    --text-dim: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: radial-gradient(circle at top, #1e293b, #0b1120);
+    color: white; 
+    font-family: 'Inter', sans-serif; 
+    height: 100vh; 
+    overflow: hidden; /* Prevents whole page scroll */
+}
+
+/* Navbar */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 5%; height: 70px; border-bottom: 1px solid var(--border);
+    background: rgba(11, 17, 32, 0.6); backdrop-filter: blur(12px);
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.logo-icon { background: #4f46e5; padding: 5px 9px; border-radius: 8px; }
+.nav-links a { color: var(--text-dim); text-decoration: none; margin: 0 12px; font-size: 13px; }
+.nav-links a.active { color: var(--accent); font-weight: 600; }
+
+.user-profile { display: flex; align-items: center; gap: 12px; }
+.profile-circle {
+    width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1);
+    display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;
+}
+
+/* Main Layout Fixes for Restricted Screen Size */
+.main-content { 
+    height: calc(100vh - 70px); 
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start; /* Aligned to top to save space */
+    padding: 15px; 
+}
+
+.setup-wrapper { 
+    width: 100%; 
+    max-width: 950px; 
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+}
+
+.header-section { margin-bottom: 15px; } /* Reduced from 30px */
+.setup-badge { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 2px; display: block; margin-bottom: 5px; }
+.main-title { font-size: 32px; font-weight: 800; margin-bottom: 5px; } /* Reduced from 40px */
+.sub-text { color: var(--text-dim); font-size: 14px; }
+
+/* Stepper - Compact version */
+.stepper { display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #334155; }
+.step.active { color: var(--accent); }
+.step-circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; background: var(--bg-dark); }
+.step.active .step-circle { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+.step-line { width: 50px; height: 2px; background: #1e293b; margin: 0 10px; position: relative; top: -12px; }
+.step-line.active { background: var(--accent); }
+
+.section-heading { font-size: 20px; margin-bottom: 15px; font-weight: 600; }
+
+/* The Grid Container - Scrollable area to keep button visible */
+.grid-container { 
+    display: grid; 
+    gap: 12px; 
+    margin-bottom: 20px; 
+    overflow-y: auto; /* Allows scrolling inside the grid */
+    padding: 10px;
+    flex-grow: 1; /* Takes available space */
+    max-height: 380px; /* Limits height on small windows */
+}
+
+/* Custom Scrollbar for the Grid */
+.grid-container::-webkit-scrollbar { width: 6px; }
+.grid-container::-webkit-scrollbar-track { background: transparent; }
+.grid-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 700px; margin: 0 auto; }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+.option-card {
+    background: var(--glass); border: 1px solid var(--border); 
+    padding: 15px; /* Reduced padding to save height */
+    border-radius: 14px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s; text-align: left;
+}
+.option-card:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
+.option-card.selected { border-color: var(--accent); background: rgba(34, 211, 238, 0.1); }
+
+.card-icon { font-size: 20px; background: rgba(255, 255, 255, 0.05); padding: 8px; border-radius: 10px; }
+.card-body h3 { font-size: 14px; margin-bottom: 1px; }
+.card-body p { font-size: 11px; color: var(--text-dim); }
+
+/* Summary Box - More compact */
+.summary-box { 
+    background: #0f172a; border: 1px solid var(--accent); 
+    padding: 12px 30px; border-radius: 12px; 
+    margin: 0 auto 15px auto; max-width: 800px; 
+}
+.summary-content { display: flex; justify-content: space-between; text-align: left; }
+.sum-group p { font-size: 10px; color: var(--text-dim); margin-bottom: 2px; }
+.sum-group span { font-size: 13px; font-weight: 700; color: white; }
+
+/* Buttons Footer - Pushed to the very bottom */
+.action-footer { 
+    display: flex; justify-content: center; gap: 15px; 
+    padding-top: 10px; 
+    border-top: 1px solid var(--border);
+    margin-top: auto; /* Ensures it stays at bottom of wrapper */
+}
+
+.btn-fill { 
+    background: var(--accent); color: #0b1120; border: none; 
+    padding: 12px 40px; border-radius: 10px; 
+    font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; 
+}
+.btn-fill:hover { box-shadow: 0 5px 15px rgba(34, 211, 238, 0.3); }
+
+.btn-outline { 
+    background: transparent; color: white; border: 1px solid var(--border); 
+    padding: 12px 30px; border-radius: 10px; cursor: pointer; 
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepWell - Interview Setup</title>
+    <link rel="stylesheet" href="interview.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">PW</div>
+            <span>PrepWell</span>
+        </div>
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="interview.html" class="active">Interviews</a>
+            <a href="#">Analytics</a>
+        </nav>
+        <div class="user-profile">
+            <span class="profile-name">Prachi Sunil Kasliwal</span>
+            <div class="profile-circle">PK</div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="setup-wrapper">
+            <div class="header-section">
+                <span class="setup-badge">SETUP PROCESS</span>
+                <h1 class="main-title">Configure Your Interview</h1>
+                <p class="sub-text">Customize your preferences to start your AI-powered practice session.</p>
+            </div>
+
+            <div class="stepper">
+                <div class="step active" id="s1"><div class="step-circle">1</div><p>Type</p></div>
+                <div class="step-line" id="l1"></div>
+                <div class="step" id="s2"><div class="step-circle">2</div><p>Course</p></div>
+                <div class="step-line" id="l2"></div>
+                <div class="step" id="s3"><div class="step-circle">3</div><p>Duration</p></div>
+                <div class="step-line" id="l3"></div>
+                <div class="step" id="s4"><div class="step-circle">4</div><p>Questions</p></div>
+            </div>
+
+            <h2 id="current-step-label" class="section-heading">Select Interview Type</h2>
+
+            <div class="selection-viewport">
+                <div class="grid-container" id="selection-grid"></div>
+            </div>
+
+            <div id="summary-panel" class="summary-box" style="display: none;">
+                <div class="summary-content">
+                    <div class="sum-group"><p>TYPE</p><span id="sum-type"></span></div>
+                    <div class="sum-group"><p>COURSE</p><span id="sum-course"></span></div>
+                    <div class="sum-group"><p>DURATION</p><span id="sum-dur"></span></div>
+                    <div class="sum-group"><p>QUESTIONS</p><span id="sum-qs"></span></div>
+                </div>
+            </div>
+
+            <div class="action-footer">
+                <button class="btn-outline" id="prevBtn" onclick="navigate(-1)">Back</button>
+                <button class="btn-fill" id="nextBtn" onclick="navigate(1)">Continue ➔</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentStep = 1;
+        const selections = { type: '', course: '', duration: '', qs: '' };
+
+        const stepData = {
+            1: { title: "Select Interview Type", cols: 2, options: [
+                { id: 'Technical Interview', icon: '📝', label: 'Technical Interview', sub: 'DSA, System Design, Coding' },
+                { id: 'HR Interview', icon: '👤', label: 'HR Interview', sub: 'Behavioral, situational questions' }
+            ]},
+            2: { title: "Select Your Specialization", cols: 3, options: [
+                { id: 'Computer Science', icon: '🌐', label: 'Computer Science' },
+                { id: 'Info Technology', icon: '🛡️', label: 'Info Technology' },
+                { id: 'Electronics', icon: '📡', label: 'Electronics' },
+                { id: 'Business Admin', icon: '💼', label: 'Business Admin' },
+                { id: 'Applications', icon: '👨‍💻', label: 'Applications' },
+                { id: 'Marketing', icon: '📈', label: 'Marketing' },
+                { id: 'Finance', icon: '💰', label: 'Finance' },
+                { id: 'UX/UI Design', icon: '🎨', label: 'UX/UI Design' },
+                { id: 'Other Options', icon: '➕', label: 'Other Options' }
+            ]},
+            3: { title: "Select Duration", cols: 2, options: [
+                { id: '10 Minutes', icon: '⏱️', label: '10 Minutes', sub: '10 Questions' },
+                { id: '15 Minutes', icon: '⏲️', label: '15 Minutes', sub: '15 Questions' }
+            ]},
+            4: { title: "Number of Questions", cols: 2, options: [
+                { id: '10 Questions', icon: '❓', label: '10 Questions', sub: '~10 Minutes' },
+                { id: '15 Questions', icon: '❓', label: '15 Questions', sub: '~15 Minutes' }
+            ]}
+        };
+
+        function renderGrid() {
+            const data = stepData[currentStep];
+            document.getElementById('current-step-label').innerText = data.title;
+            const grid = document.getElementById('selection-grid');
+            grid.innerHTML = '';
+            
+            grid.className = `grid-container cols-${data.cols}`;
+
+            data.options.forEach(opt => {
+                const isSelected = Object.values(selections).includes(opt.id);
+                const card = document.createElement('div');
+                card.className = `option-card ${isSelected ? 'selected' : ''}`;
+                card.onclick = () => {
+                    const keys = ['', 'type', 'course', 'duration', 'qs'];
+                    selections[keys[currentStep]] = opt.id;
+                    renderGrid();
+                };
+                card.innerHTML = `
+                    <div class="card-icon">${opt.icon}</div>
+                    <div class="card-body">
+                        <h3>${opt.label}</h3>
+                        <p>${opt.sub || ''}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            const summary = document.getElementById('summary-panel');
+            summary.style.display = currentStep === 4 ? 'block' : 'none';
+            if(currentStep === 4) {
+                document.getElementById('sum-type').innerText = selections.type;
+                document.getElementById('sum-course').innerText = selections.course;
+                document.getElementById('sum-dur').innerText = selections.duration;
+                document.getElementById('sum-qs').innerText = selections.qs;
+            }
+
+            document.getElementById('prevBtn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+            document.getElementById('nextBtn').innerText = currentStep === 4 ? "Start Interview ➔" : "Continue ➔";
+        }
+
+        function navigate(dir) {
+            const keys = ['', 'type', 'course', 'duration', 'qs'];
+            if(dir === 1 && !selections[keys[currentStep]]) return;
+
+            currentStep += dir;
+
+            // Redirect to quiz.html after step 4
+            if(currentStep > 4) { 
+                window.location.href = 'quiz.html'; 
+                return; 
+            }
+
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`s${i}`).classList.toggle('active', i <= currentStep);
+                if(i < 4) document.getElementById(`l${i}`).classList.toggle('active', i < currentStep);
+            }
+            renderGrid();
+        }
+
+        renderGrid();
+    </script>
+</body>
+</html>

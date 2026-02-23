@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepWell - My Profile</title>
+<link rel="stylesheet" href="profile.css">
+</head>
+<body class="dark-theme">
+
+<header class="navbar">
+    <div class="logo"><div class="logo-icon">PW</div><span>PrepWell</span></div>
+    <div class="profile-section-top">
+        <span id="nav-full-name">New User</span>
+        <div id="student-year" class="subtext-sidebar"></div>
+        <div id="user-circle" class="nav-circle">NU</div>
+    </div>
+</header>
+
+<main class="profile-container">
+    <div class="profile-grid">
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar card-blur">
+            <!-- Back to Dashboard Button -->
+            <button class="btn-back-dashboard" onclick="location.href='dashboard.html'">⬅️ Back to Dashboard</button>
+
+            <div class="user-info-sidebar">
+                <div class="avatar-circle" id="big-initials">NU</div>
+                <h3 id="side-name">New User</h3>
+                <div id="sidebar-course" class="subtext">Complete your profile</div>
+            </div>
+
+            <nav class="side-nav">
+                <button class="side-btn active" onclick="switchTab(event,'personal')">👤 Personal Info</button>
+                <button class="side-btn" onclick="switchTab(event,'preferences')">⚙️ Preferences</button>
+                <button class="side-btn" onclick="switchTab(event,'security')">🛡️ Security</button>
+                <button class="side-btn" onclick="switchTab(event,'notifications')">🔔 Notifications</button>
+                <div class="nav-divider"></div>
+                <button class="side-btn signout-btn" onclick="deleteProfile()">🚪 Sign Out</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="profile-content card-blur">
+
+            <!-- Personal Info -->
+            <div id="personal" class="tab-panel active">
+                <div class="panel-head">
+                    <h2>Personal Information</h2>
+                    <div class="head-actions">
+                        <button class="btn-edit" id="edit-toggle" onclick="toggleEdit()">🖋️ Edit Profile</button>
+                        <button class="btn-danger" onclick="deleteProfile()">🗑️ Delete Profile</button>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="field">
+                        <label>Full Name</label>
+                        <input type="text" id="edit-name" placeholder="Enter full name" disabled>
+                    </div>
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input type="email" id="edit-email" placeholder="Enter email" disabled>
+                    </div>
+                    <div class="field">
+                        <label>Phone Number</label>
+                        <input type="text" placeholder="Enter phone number" disabled>
+                    </div>
+                    <div class="field">
+                        <label>Course / Year</label>
+                        <select id="edit-course" disabled>
+                            <option value="">Select Course</option>
+                            <option value="FE">FE - First Year</option>
+                            <option value="SE">SE - Second Year</option>
+                            <option value="TE">TE - Third Year</option>
+                            <option value="BE">BE - Fourth Year</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>College Name</label>
+                        <input type="text" id="edit-college" placeholder="Enter college name" disabled>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label>Bio</label>
+                    <textarea id="edit-bio" rows="4" placeholder="Tell us about yourself..." disabled></textarea>
+                </div>
+
+                <button id="save-personal" class="btn-primary-small" style="display:none;" onclick="saveChanges()">Save Changes</button>
+
+                <hr class="nav-divider">
+
+                <!-- Resume Upload -->
+                <div class="resume-upload-section">
+                    <h3>📄 Upload Your Resume</h3>
+                    <p class="subtext">Upload your resume to unlock interview recommendations.</p>
+                    <input type="file" id="resume-upload" accept=".pdf,.doc,.docx">
+                    <button class="btn-primary-small" onclick="uploadResume()">Upload Resume</button>
+                    <p id="resume-status" class="resume-status"></p>
+                </div>
+            </div>
+
+            <!-- Preferences -->
+            <div id="preferences" class="tab-panel">
+                <h2>Interview Preferences</h2>
+
+                <div class="field">
+                    <label>Interview Type</label>
+                    <select id="pref-type">
+                        <option>Technical</option>
+                        <option>HR</option>
+                        <option>Mixed</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Number of Questions</label>
+                    <select id="pref-questions">
+                        <option>5</option>
+                        <option>10</option>
+                        <option>15</option>
+                        <option>20</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Default Duration</label>
+                    <select id="pref-duration">
+                        <option>15 Minutes</option>
+                        <option>30 Minutes</option>
+                        <option>45 Minutes</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary-small" onclick="savePref()">Save Preferences</button>
+            </div>
+
+            <!-- Security -->
+            <div id="security" class="tab-panel">
+                <h2>Change Password</h2>
+                <div class="field"><label>Current Password</label><input type="password" placeholder="Enter current password"></div>
+                <div class="field"><label>New Password</label><input type="password" placeholder="Enter new password"></div>
+                <button class="btn-primary-small">Update Password</button>
+                <hr class="nav-divider">
+                <h2>Two-Factor Authentication</h2>
+                <div class="toggle-row"><span>Enable 2FA</span><button class="btn-edit">Enable</button></div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifications" class="tab-panel">
+                <h2>Notification Preferences</h2>
+                <div class="toggle-item">
+                    <span>Interview Reminders</span>
+                    <label class="switch-wrapper">
+                        <input type="checkbox" class="switch" id="notify-reminders">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span>Weekly Progress Report</span>
+                    <label class="switch-wrapper">
+                        <input type="checkbox" class="switch" id="notify-weekly">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span>Tips & Recommendations</span>
+                    <label class="switch-wrapper">
+                        <input type="checkbox" class="switch" id="notify-tips">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button class="btn-primary-small" onclick="saveNotifications()">Save Settings</button>
+            </div>
+
+        </section>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedName = localStorage.getItem('userName') || "";
+        const savedEmail = localStorage.getItem('userEmail') || "";
+        const savedBio = localStorage.getItem('userBio') || "";
+        const savedCourse = localStorage.getItem('userCourse') || "";
+        const savedCollege = localStorage.getItem('userCollege') || "";
+        const resume = localStorage.getItem('resumeName') || "";
+
+        if(savedName) updateDisplayNames(savedName);
+        document.getElementById('edit-name').value = savedName;
+        document.getElementById('edit-email').value = savedEmail;
+        document.getElementById('edit-bio').value = savedBio;
+        document.getElementById('edit-course').value = savedCourse;
+        document.getElementById('edit-college').value = savedCollege;
+        if(resume) document.getElementById('resume-status').innerText = "Uploaded: " + resume;
+
+        document.getElementById('notify-reminders').checked = localStorage.getItem('notifyReminders') === 'true';
+        document.getElementById('notify-weekly').checked = localStorage.getItem('notifyWeekly') === 'true';
+        document.getElementById('notify-tips').checked = localStorage.getItem('notifyTips') === 'true';
+
+        updateSidebarCourse(savedCourse, savedCollege);
+    });
+
+    function switchTab(e, tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        e.currentTarget.classList.add('active');
+    }
+
+    function toggleEdit() {
+        const inputs = document.querySelectorAll('#personal input, #personal textarea, #personal select');
+        const isDisabled = inputs[0].disabled;
+        inputs.forEach(i => i.disabled = !isDisabled);
+        document.getElementById('save-personal').style.display = isDisabled ? 'block' : 'none';
+        document.getElementById('edit-toggle').innerText = isDisabled ? '❌ Cancel' : '🖋️ Edit Profile';
+    }
+
+    function saveChanges() {
+        const name = document.getElementById('edit-name').value;
+        const email = document.getElementById('edit-email').value;
+        const bio = document.getElementById('edit-bio').value;
+        const course = document.getElementById('edit-course').value;
+        const college = document.getElementById('edit-college').value;
+
+        localStorage.setItem('userName', name);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userBio', bio);
+        localStorage.setItem('userCourse', course);
+        localStorage.setItem('userCollege', college);
+
+        updateDisplayNames(name);
+        updateSidebarCourse(course, college);
+        toggleEdit();
+        alert("Profile updated successfully!");
+    }
+
+    function updateDisplayNames(name) {
+        document.getElementById('nav-full-name').innerText = name || "New User";
+        document.getElementById('side-name').innerText = name || "New User";
+        const initials = name ? name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase() : "NU";
+        document.getElementById('user-circle').innerText = initials;
+        document.getElementById('big-initials').innerText = initials;
+    }
+
+    function updateSidebarCourse(course, college){
+        const sidebar = document.getElementById('sidebar-course');
+        if(course || college){
+            sidebar.innerText = `${course ? course : ''} ${college ? '- ' + college : ''}`.trim();
+        } else {
+            sidebar.innerText = "Complete your profile";
+        }
+    }
+
+    function uploadResume() {
+        const fileInput = document.getElementById('resume-upload');
+        const status = document.getElementById('resume-status');
+        if(fileInput.files.length > 0){
+            const fileName = fileInput.files[0].name;
+            localStorage.setItem('resumeName', fileName);
+            localStorage.setItem('resumeUploaded', 'true');
+            status.innerText = "Uploaded: " + fileName;
+            alert("Resume uploaded successfully!");
+        } else alert("Please select a file first.");
+    }
+
+    function savePref() {
+        const type = document.getElementById('pref-type').value;
+        const questions = document.getElementById('pref-questions').value;
+        const duration = document.getElementById('pref-duration').value;
+
+        localStorage.setItem('prefType', type);
+        localStorage.setItem('prefQuestions', questions);
+        localStorage.setItem('prefDuration', duration);
+
+        alert("Preferences saved!");
+    }
+
+    function saveNotifications(){
+        localStorage.setItem('notifyReminders', document.getElementById('notify-reminders').checked);
+        localStorage.setItem('notifyWeekly', document.getElementById('notify-weekly').checked);
+        localStorage.setItem('notifyTips', document.getElementById('notify-tips').checked);
+        alert("Notification settings saved!");
+    }
+
+    function deleteProfile(){
+        if(confirm("Delete everything? This cannot be undone.")){
+            localStorage.clear();
+            location.href='signup.html';
+        }
+    }
+</script>
+
+</body>
+</html>

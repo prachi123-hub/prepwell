@@ -1,0 +1,199 @@
+:root {
+    --bg-dark: #0f172a;        /* Main body background */
+    --card-bg: #1e293b;        /* Card background */
+    --banner-bg: #1e293b;      /* Banner background */
+    --text-main: #ffffff;      /* Pure white for headings */
+    --text-muted: #94a3b8;     /* Grayish blue for labels */
+    --accent-blue: #00d1ff;    /* Cyan accent */
+    --accent-purple: #a855f7;  /* Purple accent */
+    --accent-green: #10b981;   /* Success green */
+    --accent-orange: #f59e0b;  /* Warning/Progress orange */
+    --border: rgba(255, 255, 255, 0.1); /* Subtle white border */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo { 
+    font-weight: 800; 
+    font-size: 1.2rem; 
+    color: var(--accent-blue); 
+}
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--text-muted); 
+    margin-left: 2rem; 
+    font-weight: 500; 
+}
+.nav-links a.active { 
+    color: var(--accent-blue); 
+}
+
+.avatar {
+    background: var(--accent-blue);
+    color: var(--bg-dark);
+    padding: 5px 10px;
+    border-radius: 50%;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+/* Container & Header */
+.analytics-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: var(--accent-blue);
+}
+
+.page-header p { 
+    color: var(--text-muted); 
+    margin-top: 5px;
+}
+
+/* Performance Banner */
+.performance-banner {
+    background: var(--banner-bg);
+    border-radius: 16px;
+    padding: 35px 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+}
+
+.score-summary h3 {
+    font-size: 1.3rem;
+    color: var(--accent-blue);
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 10px 0;
+}
+
+.big-score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.trend.up { color: var(--accent-green); font-weight: 600; }
+.trend.down { color: var(--accent-orange); font-weight: 600; }
+
+.feedback-msg {
+    color: var(--text-muted);
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+/* Grid Layouts */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card h3 { 
+    font-size: 1.2rem; 
+    margin-bottom: 20px; 
+    color: var(--text-main);
+}
+
+/* Stats Sidebar */
+.stats-sidebar { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.stat-card {
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    padding: 15px 20px; 
+}
+
+.stat-icon {
+    width: 40px; 
+    height: 40px; 
+    border-radius: 10px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.2rem;
+}
+
+.stat-icon.blue { background: rgba(0, 209, 255, 0.1); color: var(--accent-blue); }
+.stat-icon.purple { background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); }
+.stat-icon.green { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+.stat-icon.orange { background: rgba(245, 158, 11, 0.1); color: var(--accent-orange); }
+
+.stat-card p { color: var(--text-muted); font-size: 0.85rem; }
+.stat-card h3 { font-size: 1.3rem; margin-top: 2px; }
+
+/* Chart Styling */
+canvas { 
+    border-radius: 12px; 
+}
+
+/* Progress Bars (optional if adding skills later) */
+.p-bar {
+    background: #374151; /* track */
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.fill.blue { background: var(--accent-blue); }
+.fill.purple { background: var(--accent-purple); }
+.fill.green { background: var(--accent-green); }
+.fill.orange { background: var(--accent-orange); }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .performance-banner, .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}

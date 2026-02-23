@@ -1,0 +1,320 @@
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Interview - PrepWell</title>
+<link rel="stylesheet" href="quiz.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Minimal inline styles to make it visible without CSS file */
+body{font-family:'Inter',sans-serif;margin:0;padding:0;background:#f9f9f9}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#0b76ef;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem}
+.logo-icon{background:#fff;color:#0b76ef;padding:5px 10px;border-radius:4px;font-weight:700}
+.quiz-container{max-width:700px;margin:30px auto;padding:20px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.setup-info{display:flex;gap:10px;margin-bottom:20px}
+.badge{background:#0b76ef;color:#fff;padding:5px 10px;border-radius:6px;font-weight:500}
+.badge-outline{border:1px solid #0b76ef;color:#0b76ef;padding:5px 10px;border-radius:6px;font-weight:500}
+.progress-wrapper{margin-bottom:20px}
+.progress-text{display:flex;justify-content:space-between;margin-bottom:5px;font-size:0.9rem}
+.progress-container{width:100%;height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden}
+.progress-bar{height:100%;background:#0b76ef;width:0%}
+.question-card{padding:20px;background:#f1f5f9;border-radius:10px;margin-bottom:20px}
+.options-grid{display:grid;gap:10px;margin-top:15px}
+.option-item{padding:10px;border:1px solid #ccc;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:0.2s}
+.option-item:hover{background:#e0f0ff;border-color:#0b76ef}
+.option-item.selected{background:#0b76ef;color:#fff;border-color:#0b76ef}
+.quiz-footer{display:flex;justify-content:space-between}
+.btn-fill{padding:10px 20px;background:#0b76ef;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.btn-outline{padding:10px 20px;background:#fff;color:#0b76ef;border:1px solid #0b76ef;border-radius:6px;cursor:pointer}
+.btn-exit{background:#ff4d4f;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="navbar">
+    <div class="logo"><div class="logo-icon">PW</div><span>PrepWell</span></div>
+    <div class="timer-display">Time Remaining: <span id="timer">00:00</span></div>
+    <button class="btn-exit" onclick="confirmExit()">Exit Interview</button>
+</header>
+
+<main class="quiz-container">
+    <div class="setup-info">
+        <span id="display-course" class="badge">Course</span>
+        <span id="display-type" class="badge-outline">Technical Interview</span>
+    </div>
+
+    <div class="progress-wrapper">
+        <div class="progress-text">
+            <span id="q-count">Question 1 of 10</span>
+            <span id="p-percent">10% Complete</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="p-bar"></div>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-header">
+            <div class="q-icon">💡</div>
+            <h2 id="question-text">Loading question...</h2>
+        </div>
+        <div class="options-grid" id="options-container"></div>
+    </div>
+
+    <div class="quiz-footer">
+        <button class="btn-outline" id="prev-btn" onclick="changeQuestion(-1)">Previous</button>
+        <button class="btn-fill" id="next-btn" onclick="changeQuestion(1)">Next Question ➔</button>
+    </div>
+</main>
+
+<script>
+const questionBank = {
+    "Computer Science": [
+        { q: "Which data structure uses LIFO?", o: ["Queue", "Stack", "Array", "Linked List"], a: 1 },
+        { q: "What is the time complexity of searching in a Hash Table?", o: ["O(n)", "O(log n)", "O(1)", "O(n^2)"], a: 2 },
+        { q: "What is a primary key in a database?", o: ["Unique identifier", "Duplicate value", "Foreign link", "Local variable"], a: 0 },
+        { q: "Which protocol is used for sending emails?", o: ["HTTP", "FTP", "SMTP", "SSH"], a: 2 },
+        { q: "What does 'SQL' stand for?", o: ["Simple Query Lang", "Structured Query Lang", "Standard Query Link", "None"], a: 1 },
+        { q: "In OOP, what is 'Encapsulation'?", o: ["Hiding data", "Inheriting data", "Copying data", "Deleting data"], a: 0 },
+        { q: "Which is not an operating system?", o: ["Linux", "Windows", "Oracle", "macOS"], a: 2 },
+        { q: "What is the size of an 'int' in Java?", o: ["16 bits", "32 bits", "64 bits", "8 bits"], a: 1 },
+        { q: "Which layer of OSI handles Routing?", o: ["Transport", "Network", "Data Link", "Physical"], a: 1 },
+        { q: "What is 'Deadlock' in OS?", o: ["System crash", "Infinite wait", "Fast execution", "Memory leak"], a: 1 },
+        { q: "Which language is used for Android (Native)?", o: ["Kotlin", "Swift", "C#", "Ruby"], a: 0 },
+        { q: "What is a 'pointer' in C?", o: ["Variable type", "Memory address", "Loop type", "Function"], a: 1 },
+        { q: "What is the brain of the computer?", o: ["RAM", "GPU", "CPU", "Hard Disk"], a: 2 },
+        { q: "Which sorting algorithm is fastest (Average)?", o: ["Bubble Sort", "Quick Sort", "Selection Sort", "Insertion Sort"], a: 1 },
+        { q: "What does HTML stand for?", o: ["Hypertext Markup Lang", "High Tech Main Link", "Home Tool Main Lang", "None"], a: 0 }
+    ],
+    "Info Technology": [
+        { q: "What does DNS stand for?", o: ["Data Name Sys", "Domain Name Sys", "Digital Net Sys", "None"], a: 1 },
+        { q: "What is a Firewall used for?", o: ["Speed", "Security", "Storage", "Display"], a: 1 },
+        { q: "Which of these is a Cloud provider?", o: ["Azure", "Excel", "VLC", "WinRAR"], a: 0 },
+        { q: "What is Phishing?", o: ["Fast internet", "Social Engineering", "Data backup", "Hardware repair"], a: 1 },
+        { q: "What does 'IP' in IP Address stand for?", o: ["Internal Port", "Internet Protocol", "Instant Point", "None"], a: 1 },
+        { q: "Which is a NoSQL database?", o: ["MySQL", "PostgreSQL", "MongoDB", "SQLite"], a: 2 },
+        { q: "What is the default port for HTTP?", o: ["21", "443", "80", "25"], a: 2 },
+        { q: "Which tool is used for version control?", o: ["Git", "Docker", "Jenkins", "Kubernetes"], a: 0 },
+        { q: "What is 'Bandwidth'?", o: ["Storage space", "Data transfer rate", "Processor speed", "Screen size"], a: 1 },
+        { q: "Which is a cyber attack?", o: ["DDoS", "RAM", "SATA", "ROM"], a: 0 },
+        { q: "What does VPN stand for?", o: ["Virtual Private Net", "Visual Port Net", "Valid Path Net", "None"], a: 0 },
+        { q: "What is 'SaaS'?", o: ["Software as a Service", "System as a Server", "Software as a Storage", "None"], a: 0 },
+        { q: "Which protocol is secure?", o: ["HTTP", "HTTPS", "FTP", "Telnet"], a: 1 },
+        { q: "What is an 'SSID'?", o: ["Hard drive ID", "Wi-Fi Name", "User ID", "Password"], a: 1 },
+        { q: "What is 'Big Data'?", o: ["Small files", "Large complex sets", "Simple text", "Images only"], a: 1 }
+    ],
+    "Electronics": [
+        { q: "What is the unit of Resistance?", o: ["Volt", "Ampere", "Ohm", "Watt"], a: 2 },
+        { q: "Which component stores electrical charge?", o: ["Resistor", "Capacitor", "Inductor", "Diode"], a: 1 },
+        { q: "What does 'LED' stand for?", o: ["Light Emitting Diode", "Low Energy Device", "Light Effect Display", "None"], a: 0 },
+        { q: "Which material is a semiconductor?", o: ["Gold", "Silicon", "Rubber", "Copper"], a: 1 },
+        { q: "What is Ohm's Law?", o: ["V=IR", "P=VI", "F=MA", "E=MC2"], a: 0 },
+        { q: "Which gate is a Universal Gate?", o: ["AND", "OR", "NAND", "NOT"], a: 2 },
+        { q: "What is the function of a Transistor?", o: ["Filter", "Switch/Amplifier", "Storage", "Connector"], a: 1 },
+        { q: "What is AC?", o: ["Alternating Current", "Active Circuit", "Alpha Current", "None"], a: 0 },
+        { q: "Which device converts DC to AC?", o: ["Rectifier", "Inverter", "Transformer", "Motor"], a: 1 },
+        { q: "What is an IC?", o: ["Internal Chip", "Integrated Circuit", "Input Cable", "None"], a: 1 },
+        { q: "What is the unit of Frequency?", o: ["Hertz", "Farad", "Henry", "Tesla"], a: 0 },
+        { q: "Which component blocks DC but passes AC?", o: ["Resistor", "Inductor", "Capacitor", "Diode"], a: 2 },
+        { q: "What does 'PCB' stand for?", o: ["Printed Circuit Board", "Power Control Box", "Personal Computer Board", "None"], a: 0 },
+        { q: "Which instrument measures Voltage?", o: ["Ammeter", "Voltmeter", "Ohmmeter", "Wattmeter"], a: 1 },
+        { q: "What is the 'Base' in a BJT?", o: ["Output", "Control terminal", "Power source", "Input"], a: 1 }
+    ],
+    "Business Admin": [
+                { q: "What does 'ROI' stand for?", o: ["Return on Investment", "Rate of Interest", "Risk of Income", "None"], a: 0 },
+                { q: "Which is a part of the 4Ps of Marketing?", o: ["People", "Process", "Price", "Performance"], a: 2 },
+                { q: "What is 'SWOT' analysis?", o: ["Strengths, Weaknesses, Opps, Threats", "Sales, Work, Orders, Time", "Standard Work Of Teams", "None"], a: 0 },
+                { q: "Who is known as the father of Scientific Management?", o: ["Peter Drucker", "F.W. Taylor", "Elon Musk", "Henry Ford"], a: 1 },
+                { q: "What is 'B2B'?", o: ["Business to Business", "Back to Business", "Bank to Business", "None"], a: 0 },
+                { q: "What is a 'CEO'?", o: ["Chief Exec Officer", "Chief Eng Officer", "Chief Edu Officer", "None"], a: 0 },
+                { q: "What is 'Capital'?", o: ["Office", "Investment wealth", "Labor", "Sales"], a: 1 },
+                { q: "What is a 'Monopoly'?", o: ["Many sellers", "Single seller", "Two sellers", "No sellers"], a: 1 },
+                { q: "What is 'HRM'?", o: ["Human Resource Mgmt", "High Rate Mgmt", "Home Resource Mgmt", "None"], a: 0 },
+                { q: "What is 'Supply Chain'?", o: ["Sales link", "Process of product flow", "Bank chain", "Team link"], a: 1 },
+                { q: "What is 'Liaison'?", o: ["Conflict", "Communication link", "Agreement", "Sales"], a: 1 },
+                { q: "What is 'Outsourcing'?", o: ["Hiring internal", "Contracting external", "Buying stocks", "Selling assets"], a: 1 },
+                { q: "What is 'Stakeholder'?", o: ["Stock owner only", "Affected party", "Manager only", "Employee only"], a: 1 },
+                { q: "What is 'Benchmarking'?", o: ["Sitting", "Comparing performance", "Fixing prices", "Firing"], a: 1 },
+                { q: "What is 'JIT' inventory?", o: ["Just In Time", "Just In Team", "Job In Time", "None"], a: 0 }
+            ],
+            "Marketing": [
+                { q: "What is 'Brand Equity'?", o: ["Value of brand", "Brand colors", "Brand logo", "Brand name"], a: 0 },
+                { q: "Which is 'Below the Line' marketing?", o: ["TV Ads", "Radio", "Direct Mail", "Billboards"], a: 2 },
+                { q: "What is 'SEO'?", o: ["Search Engine Opt", "Sales Entry Org", "Social Email Opt", "None"], a: 0 },
+                { q: "What is 'Target Audience'?", o: ["Everyone", "Specific group", "Competitors", "Old customers"], a: 1 },
+                { q: "What is 'Niche Marketing'?", o: ["Mass market", "Small specific segment", "Global market", "Digital market"], a: 1 },
+                { q: "What is 'CTR'?", o: ["Click Through Rate", "Cost To Run", "Customer Time Rate", "None"], a: 0 },
+                { q: "What is 'Influencer Marketing'?", o: ["Using ads", "Using famous people", "Using emails", "Using flyers"], a: 1 },
+                { q: "What is 'CRM'?", o: ["Cust Relationship Mgmt", "Cust Rate Mgmt", "Cust Resource Mgmt", "None"], a: 0 },
+                { q: "What is 'AIDA'?", o: ["Attention, Interest, Desire, Action", "Always In Digital Ads", "App, Info, Data, Account", "None"], a: 0 },
+                { q: "What is 'Viral Marketing'?", o: ["Slow growth", "Rapid sharing", "Illegal sales", "Email spam"], a: 1 },
+                { q: "What is 'Demographics'?", o: ["Population data", "Map data", "Sales data", "Competitor data"], a: 0 },
+                { q: "What is 'Telemarketing'?", o: ["TV sales", "Phone sales", "Internet sales", "Door sales"], a: 1 },
+                { q: "What is 'Guerilla Marketing'?", o: ["War ads", "Unconventional low cost", "Expensive ads", "Government ads"], a: 1 },
+                { q: "What is 'Lead Generation'?", o: ["Making sales", "Finding potential customers", "Hiring sales staff", "None"], a: 1 },
+                { q: "What is 'Engagement Rate'?", o: ["Price", "Interactions on content", "Speed of site", "Number of ads"], a: 1 }
+            ],
+            "Finance": [
+                { q: "What is an 'Asset'?", o: ["Debt", "Value owned", "Expense", "Liability"], a: 1 },
+                { q: "What is 'Liquidity'?", o: ["Water flow", "Ease of converting to cash", "Total debt", "Profit"], a: 1 },
+                { q: "What is 'Diversification'?", o: ["One investment", "Spreading risk", "Borrowing money", "Paying tax"], a: 1 },
+                { q: "What is 'Bull Market'?", o: ["Prices falling", "Prices rising", "Stable market", "Closed market"], a: 1 },
+                { q: "What is 'Dividends'?", o: ["Loan", "Share of profit", "Tax", "Salary"], a: 1 },
+                { q: "What is 'IPO'?", o: ["Initial Public Offering", "Internal Profit Order", "Input Power Option", "None"], a: 0 },
+                { q: "What is 'Inflation'?", o: ["Falling prices", "Rising prices", "More jobs", "None"], a: 1 },
+                { q: "What is 'Compound Interest'?", o: ["Interest on principal", "Interest on interest", "Simple interest", "No interest"], a: 1 },
+                { q: "What is 'Fiscal Year'?", o: ["Calendar year", "Accounting period", "Summer year", "None"], a: 1 },
+                { q: "What is 'Hedge Fund'?", o: ["Savings account", "Private investment fund", "Bank loan", "Grant"], a: 1 },
+                { q: "What is 'Net Worth'?", o: ["Total assets", "Assets minus liabilities", "Total income", "Total cash"], a: 1 },
+                { q: "What is 'Equity'?", o: ["Loan", "Ownership value", "Expense", "Bill"], a: 1 },
+                { q: "What is 'Fixed Income'?", o: ["Stocks", "Bonds", "Crypto", "Cash"], a: 1 },
+                { q: "What is 'P/E Ratio'?", o: ["Price to Earnings", "Power to Energy", "Profit to Expense", "None"], a: 0 },
+                { q: "What is 'Revenue'?", o: ["Profit", "Total sales income", "Tax", "Debt"], a: 1 }
+            ],
+            "UX/UI Design": [
+                { q: "What does 'UX' stand for?", o: ["User Experience", "User Extra", "Unit X", "None"], a: 0 },
+                { q: "What is a 'Wireframe'?", o: ["Final design", "Low-fidelity blueprint", "Code", "Color palette"], a: 1 },
+                { q: "What is 'Typography'?", o: ["Study of maps", "Art of arranging type", "Study of colors", "Coding"], a: 1 },
+                { q: "What is 'Affordance'?", o: ["Price", "Visual hint of function", "Speed", "Design tool"], a: 1 },
+                { q: "What is 'Accessibility'?", o: ["Fast loading", "Usability for everyone", "Login access", "Paid access"], a: 1 },
+                { q: "Which tool is for UI design?", o: ["Figma", "Excel", "VS Code", "Premiere Pro"], a: 0 },
+                { q: "What is 'Hierarchy'?", o: ["Colors", "Importance of elements", "Grid system", "Font size only"], a: 1 },
+                { q: "What is 'White Space'?", o: ["Negative space", "Unused area", "Error", "Design flaw"], a: 0 },
+                { q: "What is a 'Persona'?", o: ["Fictional user profile", "Actual user", "Designer profile", "Stakeholder"], a: 0 },
+                { q: "What is 'Responsive Design'?", o: ["Fast design", "Adapts to screen size", "Colorful design", "Text design"], a: 1 },
+                { q: "What is 'Contrast'?", o: ["Difference in elements", "Same colors", "Small fonts", "Images"], a: 0 },
+                { q: "What is 'Prototype'?", o: ["Final product", "Interactive model", "Static image", "Code"], a: 1 },
+                { q: "What is 'User Journey'?", o: ["User path through app", "User's travel", "Login process only", "Buying"], a: 0 },
+                { q: "What is 'Micro-copy'?", o: ["Small text hints", "Large titles", "Code", "Metadata"], a: 0 },
+                { q: "What is 'Grid System'?", o: ["Alignment structure", "Color wheel", "Font list", "Folder structure"], a: 0 }
+            ],
+            "Applications": [
+                { q: "What is 'API'?", o: ["Application Prog Interface", "App Power Info", "All Port Interface", "None"], a: 0 },
+                { q: "Which is a frontend framework?", o: ["Django", "React", "Laravel", "Flask"], a: 1 },
+                { q: "What is 'JSON'?", o: ["Data format", "Programming lang", "OS", "Database"], a: 0 },
+                { q: "What is 'Debugging'?", o: ["Adding features", "Finding/fixing errors", "Installing app", "Testing speed"], a: 1 },
+                { q: "What is 'Deployment'?", o: ["Writing code", "Making app live", "Deleting app", "Planning"], a: 1 },
+                { q: "Which is a mobile OS?", o: ["iOS", "Windows 11", "Ubuntu", "Oracle"], a: 0 },
+                { q: "What is 'Backend'?", o: ["Visual part", "Server-side logic", "User interface", "Logo"], a: 1 },
+                { q: "What is 'Full Stack'?", o: ["Only UI", "Frontend + Backend", "Only Database", "Only Testing"], a: 1 },
+                { q: "What is 'Docker'?", o: ["Image editor", "Containerization platform", "Web browser", "OS"], a: 1 },
+                { q: "What is 'npm'?", o: ["Package manager", "New power mode", "Node protocol", "None"], a: 0 },
+                { q: "What is 'MVC'?", o: ["Model View Controller", "Main Video Center", "Model Value Code", "None"], a: 0 },
+                { q: "What is 'Redux'?", o: ["State mgmt", "Styling tool", "Database", "Browser"], a: 0 },
+                { q: "What is 'Latency'?", o: ["Storage speed", "Network delay", "Memory size", "Resolution"], a: 1 },
+                { q: "What is 'Encryption'?", o: ["Deleting data", "Securing data", "Copying data", "Printing data"], a: 1 },
+                { q: "What is 'Git Push'?", o: ["Download code", "Upload code", "Delete code", "Format code"], a: 1 }
+            ]
+    // Add remaining streams (Business Admin, Marketing, Finance, UX/UI Design, Applications) similarly
+};
+
+let currentQIndex = 0;
+let userAnswers = [];
+let currentQuestions = [];
+let timeRemaining = 0;
+let timerInterval;
+
+window.onload = () => {
+    const course = localStorage.getItem('selectedCourse') || "Computer Science";
+    const count = parseInt(localStorage.getItem('questionCount')) || 10;
+    const duration = parseInt(localStorage.getItem('duration')) || 15;
+
+    document.getElementById('display-course').innerText = course;
+    timeRemaining = duration * 60;
+
+    const pool = questionBank[course] || questionBank["Computer Science"];
+    currentQuestions = pool.sort(() => 0.5 - Math.random()).slice(0, count);
+
+    renderQuestion();
+    startTimer();
+};
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        let m = Math.floor(timeRemaining / 60);
+        let s = timeRemaining % 60;
+        document.getElementById('timer').innerText = `${m}:${s<10?'0':''}${s}`;
+        if(timeRemaining <=0){ clearInterval(timerInterval); finishQuiz(); }
+        timeRemaining--;
+    },1000);
+}
+
+function renderQuestion() {
+    const q = currentQuestions[currentQIndex];
+    document.getElementById('question-text').innerText = q.q;
+    document.getElementById('q-count').innerText = `Question ${currentQIndex+1} of ${currentQuestions.length}`;
+    const progress = ((currentQIndex+1)/currentQuestions.length)*100;
+    document.getElementById('p-bar').style.width = progress + "%";
+    document.getElementById('p-percent').innerText = Math.round(progress) + "% Complete";
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    q.o.forEach((opt,i)=>{
+        const div=document.createElement('div');
+        div.className = `option-item ${userAnswers[currentQIndex]===i?'selected':''}`;
+        div.innerHTML = `<span>${String.fromCharCode(65+i)}</span> ${opt}`;
+        div.onclick = ()=>{ userAnswers[currentQIndex]=i; renderQuestion(); };
+        container.appendChild(div);
+    });
+
+    document.getElementById('prev-btn').style.visibility = currentQIndex===0?'hidden':'visible';
+    document.getElementById('next-btn').innerText = currentQIndex===currentQuestions.length-1?"Submit Interview":"Next Question ➔";
+}
+
+function changeQuestion(dir){
+    if(dir===1 && currentQIndex===currentQuestions.length-1){ finishQuiz(); return; }
+    currentQIndex+=dir;
+    renderQuestion();
+}
+function finishQuiz() {
+    const totalQuestions = currentQuestions.length;   // total questions
+    let correctAnswers = 0;
+
+    // Calculate correct answers
+    currentQuestions.forEach((q, i) => {
+        if(userAnswers[i] === q.a) correctAnswers++;
+    });
+
+    const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
+
+    // Save finalQuestions and userAnswers
+    localStorage.setItem('finalQuestions', JSON.stringify(currentQuestions));
+    localStorage.setItem('userAnswers', JSON.stringify(userAnswers));
+
+    // Save current quiz result in history
+    const quizResult = {
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        score: accuracy,
+        total: totalQuestions,
+        correct: correctAnswers,
+        type: localStorage.getItem('selectedType') || 'Technical'
+    };
+
+    let history = JSON.parse(localStorage.getItem('quizHistory')) || [];
+    history.push(quizResult);
+
+    // Optional: keep only last 7 attempts
+    if(history.length > 7) history.shift();
+
+    localStorage.setItem('quizHistory', JSON.stringify(history));
+
+    // Update best score
+    let best = parseInt(localStorage.getItem('bestScore') || 0);
+    if(accuracy > best) localStorage.setItem('bestScore', accuracy);
+
+    // ✅ Redirect to show_results.html instead of analytics
+    window.location.href = 'show_results.html';
+}
+
+function confirmExit(){
+    if(confirm("Are you sure you want to exit? Your progress will be lost.")){
+        window.location.href='dashboard.html';
+    }
+}
+</script>
+</body>
+</html>
